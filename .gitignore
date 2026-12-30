@@ -24,3 +24,6 @@ ios/.swiftpm/
 ios/**/xcuserdata/
 ios/**/*.xcuserstate
 _builds/
+
+# Local Xcode Debug build number
+/ios/.local-build.xcconfig

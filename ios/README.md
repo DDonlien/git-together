@@ -4,6 +4,8 @@ SwiftUI 原生远端客户端。沿用桌面的 Dashboard、分支 Graph、更�
 
 ## 在 Mac 打开
 
+用共享 Scheme `git-together` 在本地构建 iOS Debug 包时，[构建脚本](local-build.py) 按 Mac 当地日期生成 `yy.MMdd.序号`，例如 `26.1231.1`。同一台 Mac 上每个 App 每天从 1 开始，模拟器和真机共用序号。构建开始时取号，失败也会占号。直接重开已安装的 App 沿用原号，Release 继续使用原有配置。
+
 需要 Xcode 26 或更新版本、iOS 26 或更新版本。直接打开 [`git-together.xcodeproj`](git-together.xcodeproj)，选择共享 scheme `git-together` 和一个 iPhone/iPad Simulator 后运行。真机运行在 Signing & Capabilities 中选择自己的 Team。无需安装第三方 Swift 包或生成工程。
 
 ```sh
