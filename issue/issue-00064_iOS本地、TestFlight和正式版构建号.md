@@ -1,11 +1,11 @@
 ---
 uid: "00064"
-title: iOS本地调试构建号
+title: iOS本地、TestFlight和正式版构建号
 type: CI
 status: 待验收
 importance:
 emergency:
-updated-time: '2026-12-31T00:44:10+08:00'
+updated-time: '2026-12-31T10:19:50+08:00'
 created-time: '2026-12-31T00:39:45+08:00'
 start-time: '2026-12-31T00:39:45+08:00'
 closed-time:
@@ -22,7 +22,7 @@ tags: [iOS]
 
 # Description
 
-GitTogether 的本地 iOS Debug 构建使用 `yy.MMdd.序号`。以构建 Mac 的当地日期为准，每个 App 每天从 1 开始计数。保留原来的发布版本和其他平台构建号。
+GitTogether 的 iOS 本地、TestFlight 和正式版构建共用 `yy.MMdd.序号`。以构建 Mac 的当地日期为准，每个 App 每天从 1 开始计数。同一归档导出、上传时沿用已有号码，其他平台继续单独计数。
 
 ## 需求原文
 
@@ -30,7 +30,19 @@ GitTogether 的本地 iOS Debug 构建使用 `yy.MMdd.序号`。以构建 Mac �
 >
 > [Codex 对话](codex://threads/01a2c7c8-126c-79f3-be99-932d0be99120)
 
+> 每款 App 各自每天从 1 开始，本地、TF 和正式版共用
+>
+> [Codex 对话](codex://threads/01a2c7e7-63e8-7e03-a6f6-8fb7b8c4f834)
+
 # Comments
+
+## 20261231-101950_Codex_GPT-6.3-ASTRA-HIGH-UNKNOWN
+
+共享 Scheme `git-together` 已沿用原有计数器。iOS Release 无签名归档成功，读回构建号 `26.1231.2`，接续当日本地 Debug 的 `26.1231.1`。本次该项目只改构建配置，未上传或发布。
+
+> [Codex 对话](codex://threads/01a2c7e7-63e8-7e03-a6f6-8fb7b8c4f834)
+
+---
 
 ## 20261231-004410_Codex_GPT-6.3-ASTRA-HIGH-UNKNOWN
 
