@@ -181,6 +181,13 @@ Agent 给 Issue（包括 Plane 工单）添加附件时，一律放到对应评�
 
 涉及 Bento 幻灯片时，使用当前环境可用的 `bento-slides` skill 和项目约定；仅在需要该操作时检查工具，不为普通任务自动安装或更新全局 skill。
 
+## iOS 每日构建号
+
+1. 所有 iOS App 的构建号（`CFBundleVersion`）统一用 `yy.MMdd.序号`。按构建 Mac 的当地日期，每款 App 独立计数，每天从 1 开始。月份和日期各占两位，例如 2027 年 1 月 3 日的首个构建是 `27.0103.1`。
+2. 同一款 App 的本地 Debug、Release、TestFlight 和正式版共用一个序列，模拟器和真机也不分开计数。比如当天本地构建用 `27.0103.1`，随后为 TestFlight 新建归档用 `27.0103.2`。主 App 和随包扩展使用同一个号，macOS、tvOS 等其他平台独立计数。
+3. 通过共享 Scheme 或项目构建脚本，在每次新构建开始时自动取号一次。并发构建不得重复取号，失败后保留已用序号。重开已安装的 App、导出或重新上传同一归档、将同一构建从 TestFlight 转为正式版，均沿用原号。
+4. 发布前核对 App Store Connect 已用的当日序号和项目计数，按较大值继续递增。发布脚本已取号时，归档直接复用。导出时关闭 Xcode 的 **Manage version and build number**，核对归档与导出包的构建号一致。产品版本（`CFBundleShortVersionString`）仍按项目版本计划维护。
+
 ## TypeScript
 
 1. 以仓库实际 `tsconfig`、包管理器和 scripts 为准，不猜测版本或命令。

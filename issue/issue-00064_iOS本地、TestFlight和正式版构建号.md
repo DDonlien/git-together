@@ -5,7 +5,7 @@ type: CI
 status: 待验收
 importance:
 emergency:
-updated-time: '2026-12-31T10:19:50+08:00'
+updated-time: '2027-01-03T01:16:32+08:00'
 created-time: '2026-12-31T00:39:45+08:00'
 start-time: '2026-12-31T00:39:45+08:00'
 closed-time:
@@ -13,7 +13,9 @@ created-version:
 closed-version:
 estimated-workhour:
 actual-workhour:
-commit-related: []
+commit-related:
+  - 3ca738e10deed66ee43dcece9275590d2e14a83d
+  - c1d6a2a33c7a6289a75d311366db5b455e48eb84
 updated-by: github.com/DDonlien
 created-by: github.com/DDonlien
 assignees: [github.com/DDonlien]
@@ -34,7 +36,23 @@ GitTogether 的 iOS 本地、TestFlight 和正式版构建共用 `yy.MMdd.序号
 >
 > [Codex 对话](codex://threads/01a2c7e7-63e8-7e03-a6f6-8fb7b8c4f834)
 
+> 把这条规范同步到我们所有 iOS App 的 AGENTS.md
+>
+> [Codex 对话](codex://threads/01a2c7c8-126c-79f3-be99-932d0be99120)
+
 # Comments
+
+## 20270103-011632_Codex_GPT-6.3-ASTRA-HIGH-UNKNOWN
+
+**来自 Codex Agent，模型：GPT-6.3-Astra-High**
+
+> 既有构建号实现提交 `c1d6a2a33c7a6289a75d311366db5b455e48eb84`、`3ca738e10deed66ee43dcece9275590d2e14a83d`
+
+根目录 `AGENTS.md` 已纳入 [App 模板的每日构建号规则](https://github.com/DDonlien/agent-template/blob/6992c5c4279fe2a320291b272e3fba0d0ba3bba6/app-agent-template/AGENTS.md#ios-每日构建号)。同步更新了 `ios/AGENTS.md` 到根规则的链接。逐字对比和 Git 差异检查通过。本次只同步规范，未修改构建脚本或发布 App。
+
+> [Codex 对话](codex://threads/01a2c7c8-126c-79f3-be99-932d0be99120)
+
+---
 
 ## 20261231-101950_Codex_GPT-6.3-ASTRA-HIGH-UNKNOWN
 
