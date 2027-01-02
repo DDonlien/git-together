@@ -187,6 +187,7 @@ Agent 给 Issue（包括 Plane 工单）添加附件时，一律放到对应评�
 2. 同一款 App 的本地 Debug、Release、TestFlight 和正式版共用一个序列，模拟器和真机也不分开计数。比如当天本地构建用 `27.0103.1`，随后为 TestFlight 新建归档用 `27.0103.2`。主 App 和随包扩展使用同一个号，macOS、tvOS 等其他平台独立计数。
 3. 通过共享 Scheme 或项目构建脚本，在每次新构建开始时自动取号一次。并发构建不得重复取号，失败后保留已用序号。重开已安装的 App、导出或重新上传同一归档、将同一构建从 TestFlight 转为正式版，均沿用原号。
 4. 发布前核对 App Store Connect 已用的当日序号和项目计数，按较大值继续递增。发布脚本已取号时，归档直接复用。导出时关闭 Xcode 的 **Manage version and build number**，核对归档与导出包的构建号一致。产品版本（`CFBundleShortVersionString`）仍按项目版本计划维护。
+5. App 内所有构建号显示都将中间的月日段左侧补零至四位，年份和序号保持原样。例如从 TestFlight 安装后读到 `27.103.1`，界面显示 `27.0103.1`。已是四位的月日和旧版单段构建号原样显示。仅在展示时格式化，不改写 `CFBundleVersion`、计数或上传值。
 
 ## TypeScript
 

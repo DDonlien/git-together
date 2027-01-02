@@ -63,7 +63,9 @@ struct SettingsView: View {
                 M3Card {
                     Text("GitTogether").font(.headline)
                     Text("把仓库当作项目，把分支当作任务。").font(.subheadline)
-                    Text("iOS \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))").font(.caption).foregroundStyle(M3.muted)
+                    let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+                    let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
+                    Text("iOS \(version) (\(displayedBuildNumber(build)))").font(.caption).foregroundStyle(M3.muted)
                     Text("手机仅浏览远端。Git 凭证和文件正文留在执行设备；Presence 只传递有限操作与状态。").font(.caption).foregroundStyle(M3.muted)
                     Link("GitHub", destination: URL(string: "https://github.com/DDonlien/git-together")!)
                 }
@@ -193,4 +195,12 @@ private struct PresenceConnectionForm: View {
                 .interactiveDismissDisabled(busy)
         }
     }
+}
+
+private func displayedBuildNumber(_ raw: String) -> String {
+    let parts = raw.split(separator: ".", omittingEmptySubsequences: false)
+    guard parts.count == 3, parts[0].count == 2, parts[1].count == 3,
+          parts.allSatisfy({ !$0.isEmpty && $0.allSatisfy { $0.isASCII && $0.isNumber } })
+    else { return raw }
+    return "\(parts[0]).0\(parts[1]).\(parts[2])"
 }

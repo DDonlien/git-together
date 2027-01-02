@@ -5,7 +5,7 @@ type: CI
 status: 待验收
 importance:
 emergency:
-updated-time: '2027-01-03T01:16:32+08:00'
+updated-time: '2027-01-03T01:30:21+08:00'
 created-time: '2026-12-31T00:39:45+08:00'
 start-time: '2026-12-31T00:39:45+08:00'
 closed-time:
@@ -14,6 +14,7 @@ closed-version:
 estimated-workhour:
 actual-workhour:
 commit-related:
+  - 2452156455bdaaa30823465478bd2f753023549d
   - 3ca738e10deed66ee43dcece9275590d2e14a83d
   - c1d6a2a33c7a6289a75d311366db5b455e48eb84
 updated-by: github.com/DDonlien
@@ -25,6 +26,8 @@ tags: [iOS]
 # Description
 
 GitTogether 的 iOS 本地、TestFlight 和正式版构建共用 `yy.MMdd.序号`。以构建 Mac 的当地日期为准，每个 App 每天从 1 开始计数。同一归档导出、上传时沿用已有号码，其他平台继续单独计数。
+
+App 内显示每日构建号时，月日段固定四位。例如 `27.103.1` 显示为 `27.0103.1`，原始构建号和旧版单段编号保持不变。
 
 ## 需求原文
 
@@ -40,7 +43,25 @@ GitTogether 的 iOS 本地、TestFlight 和正式版构建共用 `yy.MMdd.序号
 >
 > [Codex 对话](codex://threads/01a2c7c8-126c-79f3-be99-932d0be99120)
 
+> TestFlight 里，那我们所有 App 内的构建号显示都统一强制补齐四位吧
+>
+> AGENTS.MD文档也同步这个规范
+>
+> [Codex 对话](codex://threads/01a2c7c8-126c-79f3-be99-932d0be99120)
+
 # Comments
+
+## 20270103-013021_Codex_GPT-6.3-ASTRA-MEDIUM-UNKNOWN
+
+**来自 Codex Agent，模型：GPT-6.3-Astra-Medium**
+
+> 2452156455bdaaa30823465478bd2f753023549d（上次构建号规范提交）
+
+GitTogether 设置页已补齐构建号的月日段。Swift 验证覆盖漏零、已有四位、两位数序号、旧编号及异常输入，9 个用例通过，iOS 模拟器编译通过。已核对六个项目的 `AGENTS.md` 与 App 标准模板的每日构建号规则一致。
+
+> [Codex 对话](codex://threads/01a2c7c8-126c-79f3-be99-932d0be99120)
+
+---
 
 ## 20270103-011632_Codex_GPT-6.3-ASTRA-HIGH-UNKNOWN
 
